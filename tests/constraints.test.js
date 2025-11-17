@@ -4,9 +4,9 @@ import {
   supabaseAdmin,
   getCurrentHour,
   createFutureDate,
-} from '../../src/client.js';
-import { signIn } from '../../src/signIn.js';
-import { createRental } from '../../src/createRentalRequest.js';
+} from '../src/client.js';
+import { signIn } from '../src/signIn.js';
+import { createRental } from '../src/createRentalRequest.js';
 
 // テストスイート
 describe('rental_requests constraints', () => {

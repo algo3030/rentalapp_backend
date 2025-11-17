@@ -4,8 +4,8 @@ export async function signUp(){
     console.log("テストユーザでサインアップします");
 
     const {data, error} = await supabase.auth.signUp({
-        email: `test@oita.kosen-ac.jp`,
-        password: "chinchin"
+        email: `test@gmail.com`,
+        password: "password"
     });
 
     if(error) console.error("サインアップ失敗:", error.message);

@@ -1,9 +1,6 @@
 import {
   supabase,
-  getCurrentHour,
-  createFutureDate,
 } from "./client.js";
-import { testSignIn } from "./signIn.js";
 
 export async function createRental(
     userId,

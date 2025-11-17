@@ -13,7 +13,6 @@ export const supabaseAdmin = supabaseSecretKey
 
 export const supabase = createClient(supabaseUrl, supabaseKey);
 
-// 既存の関数に追加
 export function createFutureDate(hoursFromNow) {
   return roundToHour(new Date(Date.now() + hoursFromNow * 60 * 60 * 1000));
 }
