@@ -56,6 +56,35 @@ begin
 end;
 $$ language plpgsql security definer;
 
+-- 変更箇所：
+-- 管理者判定
+create or replace function public.is_admin()
+returns boolean as $$
+begin
+  return exists (
+    select 1
+    from public.profiles
+    where id = auth.uid() -- 今アクセスしているユーザーのID
+    and role = 'admin'    -- 役割が 'admin' かどうか
+  );
+end;
+$$ language plpgsql security definer;
+
+-- プロフィールの作成
+create or replace function public.handle_new_user()
+returns trigger as $$
+begin
+  insert into public.profiles (id, role)
+  values (new.id, 'user'); -- デフォルトは 'user' (一般)
+  return new;
+end;
+$$ language plpgsql security definer;
+
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
+---
+
 comment on function public.check_rental_conflict is 
   '指定PCと期間の貸出競合をチェック。競合なしならtrue';
 

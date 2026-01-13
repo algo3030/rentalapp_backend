@@ -24,6 +24,14 @@ create table public.pcs (
   updated_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
 
+-- ユーザープロファイルと権限を管理するテーブル
+create table public.profiles (
+  id uuid references auth.users(id) on delete cascade primary key,
+  role text not null default 'user' check (role in ('user', 'admin')),
+  created_at timestamp with time zone default timezone('utc'::text, now()) not null,
+  updated_at timestamp with time zone default timezone('utc'::text, now()) not null
+);
+
 create index idx_pcs_model_id on public.pcs(model_id);
 create index idx_pcs_status on public.pcs(status);
 create index idx_pcs_pc_number on public.pcs(pc_number);
