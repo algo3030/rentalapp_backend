@@ -1,3 +1,82 @@
+SET session_replication_role = 'replica';
+
+create extension if not exists "pgcrypto";
+
+do $$
+declare
+  admin_uid uuid := 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11';
+  admin_email text := 'admin@example.com';
+  admin_password text := 'admin123'; 
+begin
+  if not exists (select 1 from auth.users where id = admin_uid) then
+
+    insert into auth.users (
+      instance_id,
+      id,
+      aud,
+      role,
+      email,
+      encrypted_password,
+      email_confirmed_at,
+      recovery_sent_at,
+      last_sign_in_at,
+      raw_app_meta_data,
+      raw_user_meta_data,
+      created_at,
+      updated_at,
+      confirmation_token,
+      email_change,
+      email_change_token_new,
+      recovery_token
+    ) values (
+      '00000000-0000-0000-0000-000000000000',
+      admin_uid,
+      'authenticated',
+      'authenticated',
+      admin_email,
+      crypt(admin_password, gen_salt('bf')), 
+      now(),
+      null,
+      now(),
+      '{"provider":"email","providers":["email"]}',
+      '{}',
+      now(),
+      now(),
+      '',
+      '',
+      '',
+      ''
+    );
+    
+    insert into auth.identities (
+      id,
+      user_id,
+      provider_id,   
+      identity_data,
+      provider,
+      last_sign_in_at,
+      created_at,
+      updated_at
+    ) values (
+      gen_random_uuid(),
+      admin_uid,
+      admin_uid,     
+      format('{"sub":"%s","email":"%s"}', admin_uid::text, admin_email)::jsonb,
+      'email',
+      now(),
+      now(),
+      now()
+    );
+
+    insert into public.profiles (id, role)
+    values (admin_uid, 'admin')
+    on conflict (id) do update
+    set role = 'admin'; 
+
+  end if;
+end $$;
+
+
 -- PC機種登録
 insert into public.pc_models (model_name, manufacturer, specs) values
   (
@@ -56,3 +135,6 @@ union all
 
 -- TUF Dash F15 (1台)
 select id, 'PC-008', 'available' from public.pc_models where model_name = 'TUF Dash F15';
+
+-- トリガーを元の状態に戻す
+SET session_replication_role = 'origin';
