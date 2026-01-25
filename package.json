@@ -1,24 +1,20 @@
 {
-  "name": "supabase",
-  "version": "1.0.0",
-  "main": "index.js",
+  "name": "rentalapp-backend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "lint": "eslint .",
-    "preview": "vite preview",
-    "gashigashi": "vite --mode production"
+    "seed:local": "node --env-file=.env.development.local src/seedImages.js",
+    "seed:prod": "node --env-file=.env.production.local src/seedImages.js",
+    "test": "vitest",
+    "test:ui": "vitest --ui"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
   "dependencies": {
-    "@supabase/supabase-js": "^2.81.0",
+    "@supabase/supabase-js": "^2.39.0",
     "dotenv": "^17.2.3"
   },
   "devDependencies": {
-    "@vitest/ui": "^4.0.8",
-    "vitest": "^4.0.8"
+    "vitest": "^4.0.8",
+    "@vitest/ui": "^4.0.8"
   }
 }

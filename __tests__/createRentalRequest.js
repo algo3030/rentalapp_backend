@@ -1,6 +1,6 @@
 import {
   supabase,
-} from "./client.js";
+} from "../scripts/client.js";
 
 export async function createRental(
     userId,

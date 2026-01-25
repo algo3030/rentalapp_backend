@@ -13,11 +13,11 @@ create policy "PCは全員が閲覧可能"
   on public.pcs for select
   using (true);
 
--- 変更箇所
 -- プロフィールの閲覧
 create policy "プロフィールは自分または管理者が閲覧可能"
   on public.profiles for select
   using ( auth.uid() = id or public.is_admin() );
+
 -- PCの数や機種の管理
 create policy "管理者は機種マスタを操作可能"
   on public.pc_models for all -- ALLは select, insert, update, delete 全てを含む
@@ -39,8 +39,6 @@ create policy "管理者は申請を更新可能"
 create policy "管理者は申請を削除可能"
   on public.rental_requests for delete
   using ( public.is_admin() );
-
----
 
 -- 申請
 create policy "自分の申請のみ閲覧可能"

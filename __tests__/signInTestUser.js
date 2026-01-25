@@ -1,6 +1,6 @@
-import {supabase} from "./client.js";
+import {supabase} from "../scripts/client.js";
 
-export async function signIn(){
+export async function signInTestUser(){
     console.log("テストユーザでサインインします");
 
     const {data, error} = await supabase.auth.signInWithPassword({

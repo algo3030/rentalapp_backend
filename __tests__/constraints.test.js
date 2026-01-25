@@ -1,12 +1,15 @@
 import { describe, it, expect, beforeAll, afterEach } from 'vitest';
 import {
   supabase,
-  supabaseAdmin,
+  supabaseAdmin
+} from '../scripts/client.js';
+import {
   getCurrentHour,
   createFutureDate,
-} from '../src/client.js';
-import { signIn } from '../src/signIn.js';
-import { createRental } from '../src/createRentalRequest.js';
+} from './testUtils.js'
+import { signInTestUser } from './signInTestUser.js';
+import { createRental } from './createRentalRequest.js';
+import { signUpTestUser } from './signUpTestUser.js';
 
 // テストスイート
 describe('rental_requests constraints', () => {
@@ -15,7 +18,8 @@ describe('rental_requests constraints', () => {
 
   beforeAll(async () => {
     // ログイン
-    const signInData = await signIn();
+    await signUpTestUser();
+    const signInData = await signInTestUser();
     userId = signInData.user?.id;
 
     // テスト用PCを取得
@@ -34,8 +38,8 @@ describe('rental_requests constraints', () => {
   });
 
   beforeEach(async () => {
-    // このユーザーの貸出申請を全削除
-    console.log("クリーンアップ！");
+    // 各テスト前にユーザーの貸出申請を全削除
+    console.log("クリーンアップ");
 
     await supabaseAdmin
       .from('rental_requests')
